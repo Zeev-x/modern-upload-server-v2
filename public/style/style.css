@@ -1,0 +1,455 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #6366f1;
+    --secondary: #4f46e5;
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+
+/* MAGIC: bikin footer selalu di bawah */
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* NAV */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.nav-logo {
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-menu a {
+    color: var(--text);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    transition: 0.25s;
+}
+
+.nav-menu a:hover {
+    background: var(--primary);
+    transform: translateY(-2px);
+}
+
+.nav-menu a.active {
+    background: var(--secondary);
+}
+
+.nav-menu a.logout {
+    color: #ff4a4a;
+}
+
+.nav-menu a.logout:hover {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    color: white;
+}
+
+/* HAMBURGER */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    width: 25px;
+    height: 3px;
+    background: var(--text);
+    margin: 4px 0;
+    border-radius: 2px;
+}
+
+main {
+    flex: 1;
+    max-width: 1200px;
+    width: 95%;
+    padding: 20px;
+    margin: 0 auto;
+}
+
+/* CARD */
+.card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+.card a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.05);
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.file-item a {
+    color: var(--primary);
+    text-decoration: none;
+    flex: 1;
+}
+
+/* CONTAINER ACTION */
+.file-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* BASE BUTTON */
+.file-item button {
+    border: none;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    transition: all 0.25s ease;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* OPEN BUTTON */
+.file-item button.open {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+}
+
+.file-item button.open:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 15px rgba(34,197,94,0.4);
+}
+
+/* DELETE BUTTON */
+.file-item button.delete {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    color: white;
+}
+
+.file-item button.delete:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 15px rgba(239,68,68,0.4);
+}
+
+/* CLICK EFFECT */
+.file-item button:active {
+    transform: scale(0.95);
+}
+
+/* ICON STYLE (optional kalau pakai emoji/icon) */
+.file-item button span {
+    font-size: 1rem;
+}
+
+/* UPLOAD CONTAINER */
+.upload-container {
+    margin-top: 20px;
+}
+
+.upload-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* DROP ZONE (FIX UTAMA DI SINI) */
+.drop-zone {
+    display: flex; /* 🔥 FIX */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 180px;
+
+    border: 2px dashed var(--primary);
+    border-radius: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.25s;
+
+    background: rgba(255,255,255,0.03);
+}
+
+.drop-zone:hover {
+    background: rgba(99, 102, 241, 0.1);
+    transform: translateY(-2px);
+}
+
+.drop-zone.active {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: var(--secondary);
+}
+
+/* TEXT */
+.drop-text {
+    pointer-events: none;
+}
+
+.drop-text p {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.drop-text span {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* FILE LIST */
+.file-list {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.file-list div {
+    padding: 6px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.05);
+    margin-top: 5px;
+}
+
+/* BUTTON */
+.upload-btn {
+    padding: 12px;
+    border: none;
+    border-radius: 999px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    transition: 0.25s;
+    width: 100%;
+}
+
+.upload-btn:hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+}
+
+/* AUTH PAGE */
+.auth-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 400px;
+    animation: fadeIn 0.4s ease;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-form label {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.auth-form input {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.05);
+    color: var(--text);
+    outline: none;
+    transition: 0.2s;
+}
+
+.auth-form input:focus {
+    border-color: var(--primary);
+    background: rgba(255,255,255,0.08);
+}
+
+.auth-footer {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.auth-footer a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+.progress-container {
+    width: 100%;
+    background: #334155;
+    border-radius: 10px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 20px;
+    width: 0%;
+    background: linear-gradient(90deg, #22c55e, #4ade80);
+    text-align: center;
+    line-height: 20px;
+    color: white;
+    font-size: 12px;
+    transition: width 0.2s;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 15px;
+    color: var(--muted);
+    font-size: 0.5rem;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .auth-card {
+        margin: 20px;
+        padding: 20px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        flex-direction: column;
+        width: 200px;
+        background: var(--card);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: 0.3s;
+    }
+
+    .nav-menu.show {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    .nav-menu a {
+        text-align: center;
+        padding: 10px;
+    }
+}
+
+/* MOBILE FILE LIST FIX */
+@media (max-width: 768px) {
+
+    .file-item {
+        flex-direction: column;      /* 🔥 jadi vertical */
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .file-item a {
+        width: 100%;
+        word-break: break-word;      /* 🔥 biar nama file panjang tidak rusak */
+    }
+
+    .file-actions {
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;   /* tombol ke kanan */
+        gap: 10px;
+    }
+
+    .file-item button {
+        flex: 1;                     /* 🔥 tombol jadi full width */
+        justify-content: center;
+    }
+}

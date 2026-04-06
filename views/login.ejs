@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="/style/style.css">
+    <title>Login</title>
+</head>
+
+<body>
+
+<main class="auth-container">
+
+    <div class="card auth-card">
+        <h2>🔐 Login</h2>
+
+        <div class="auth-footer">
+            Belum punya akun?
+            <a href="/register">Register di sini</a>
+        </div>
+
+        <form method="post" action="/login" class="auth-form">
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Masukkan email..." required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Masukkan password..." required>
+
+            <button type="submit" class="upload-btn">
+                🚀 Masuk
+            </button>
+
+        </form>
+    </div>
+
+</main>
+
+</body>
+</html>
